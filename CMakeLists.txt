@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.28)
+project(SIMD_ops VERSION 0.1.0 LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_VERBOSE_MAKEFILE ON)
+
+find_package(hwy REQUIRED)
+find_package(TBB REQUIRED)
+find_package(benchmark REQUIRED)
+
+add_compile_options(
+    -Wall -Wextra -march=native
+    $<$<CONFIG:RELEASE>:-O3>
+    $<$<CONFIG:DEBUG>:-O0>
+    $<$<CONFIG:DEBUG>:-ggdb3>
+)
+
+add_executable(main main.cpp)
+target_include_directories(main PRIVATE ${CMAKE_SOURCE_DIR})
+
+add_executable(bench_baseline benchmarks/baseline_bench.cpp)
+target_include_directories(bench_baseline PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (bench_baseline benchmark::benchmark benchmark::benchmark_main)
+
+add_executable(bench_simd benchmarks/simd_bench.cpp)
+target_include_directories(bench_simd PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (bench_simd benchmark::benchmark benchmark::benchmark_main hwy::hwy)
