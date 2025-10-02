@@ -36,3 +36,11 @@ target_link_libraries (bench_baseline_reduction benchmark::benchmark benchmark::
 add_executable(bench_simd_reduction benchmarks/simd_reduction_bench.cpp)
 target_include_directories(bench_simd_reduction PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (bench_simd_reduction benchmark::benchmark benchmark::benchmark_main hwy::hwy)
+
+add_executable(bench_baseline_activation benchmarks/baseline_activation_bench.cpp)
+target_include_directories(bench_baseline_activation PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (bench_baseline_activation benchmark::benchmark benchmark::benchmark_main)
+
+add_executable(bench_simd_activation benchmarks/simd_activation_bench.cpp)
+target_include_directories(bench_simd_activation PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (bench_simd_activation benchmark::benchmark benchmark::benchmark_main hwy::hwy)
