@@ -6,6 +6,7 @@
 #endif
 
 #include "hwy/highway.h"
+#include <cmath>
 
 HWY_BEFORE_NAMESPACE();
 namespace simd_math {

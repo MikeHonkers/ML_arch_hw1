@@ -44,3 +44,15 @@ target_link_libraries (bench_baseline_activation benchmark::benchmark benchmark:
 add_executable(bench_simd_activation benchmarks/simd_activation_bench.cpp)
 target_include_directories(bench_simd_activation PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (bench_simd_activation benchmark::benchmark benchmark::benchmark_main hwy::hwy)
+
+add_executable(validate_binary_op tests/validation_binary_op.cpp)
+target_include_directories(validate_binary_op PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (validate_binary_op benchmark::benchmark benchmark::benchmark_main hwy::hwy)
+
+add_executable(validate_reduction tests/validation_reduction.cpp)
+target_include_directories(validate_reduction PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (validate_reduction benchmark::benchmark benchmark::benchmark_main hwy::hwy)
+
+add_executable(validate_activation tests/validation_activation.cpp)
+target_include_directories(validate_activation PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (validate_activation benchmark::benchmark benchmark::benchmark_main hwy::hwy)
